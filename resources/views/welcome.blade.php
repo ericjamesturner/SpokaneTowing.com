@@ -54,6 +54,25 @@
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
     </script>
 
+    <link rel="me" href="https://mastodon.social/@spokanetowing">
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@@context' => 'https://schema.org',
+        '@@type' => 'Organization',
+        'name' => 'Spokane Towing',
+        'url' => 'https://spokanetowing.com/',
+        'telephone' => '+1-509-797-7999',
+        'sameAs' => [
+            'https://bsky.app/profile/spokanetowing.com',
+            'https://mastodon.social/@spokanetowing',
+            'https://www.tumblr.com/spokanetowing',
+            'https://linktr.ee/spokanetowing',
+            'https://spokanetowing.substack.com',
+            'https://www.listspokane.com/listings/spokane-towing',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+
     @include('partials.google-maps')
 
     @include('partials.website-chat')
