@@ -27,3 +27,8 @@
     .animate-pulse, .animate-bounce, .pulse-glow { animation: none !important; }
     .service-card { transition: none !important; }
 }
+
+/* Keep the chat launcher above the mobile sticky call bar (bar is md:hidden, 64px tall). */
+@media (max-width: 767px) {
+    gbpn-website-chat:not(.open):not(.preview) { bottom: 76px !important; }
+}

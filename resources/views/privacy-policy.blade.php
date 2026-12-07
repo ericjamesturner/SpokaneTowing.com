@@ -174,5 +174,6 @@
             </div>
         </div>
     </footer>
+    @include('partials.mobile-call-bar')
 </body>
 </html>

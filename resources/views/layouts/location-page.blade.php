@@ -144,7 +144,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="pt-56 pb-20 bg-slate-900 relative overflow-hidden">
+    <section class="pt-32 md:pt-56 pb-20 bg-slate-900 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-red-600/5 to-transparent"></div>
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="max-w-4xl mx-auto text-center">
