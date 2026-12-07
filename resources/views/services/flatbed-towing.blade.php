@@ -40,9 +40,8 @@
         <li><strong>Right Truck the First Time:</strong> Tell dispatch what you drive and a flatbed is sent when your vehicle needs one</li>
         <li><strong>Careful Handling:</strong> Local tow drivers who load and strap down vehicles the right way</li>
         <li><strong>Available 24/7:</strong> Estimated arrival time and price given on the call, before dispatch</li>
-        <li><strong>Fully Insured:</strong> Complete coverage for your peace of mind</li>
         <li><strong>Competitive Rates:</strong> Fair pricing for premium flatbed service</li>
-        <li><strong>Local Expertise:</strong> Familiar with Spokane roads and traffic patterns</li>
+        <li><strong>Local Partner Drivers:</strong> Familiar with Spokane roads and traffic patterns</li>
     </ul>
 
     <h3 class="text-2xl font-semibold mt-8 mb-4">When to Choose Flatbed Towing:</h3>
@@ -54,6 +53,16 @@
         <li>Motorcycles and ATVs</li>
         <li>Severely damaged vehicles</li>
         <li>Long-distance transport</li>
+    </ul>
+
+    <h3 class="text-2xl font-semibold mt-8 mb-4">Flatbed Tows Around Spokane &amp; Spokane Valley</h3>
+    <p>Most flatbed calls here come from a few familiar situations:</p>
+    <ul class="space-y-2">
+        <li><strong>Freeway breakdowns:</strong> an AWD SUV or a car with a failed transmission stuck on the I-90 shoulder through downtown, or between the Division St interchange and Spokane Valley. Pull as far right as you safely can, turn on your hazards and give dispatch the nearest exit or mile marker.</li>
+        <li><strong>North Spokane:</strong> breakdowns on Division St (US-2 / US-395) toward Northtown and Wandermere, on Market St through Hillyard, or on Trent Ave (SR-290) heading east toward Spokane Valley.</li>
+        <li><strong>Low-clearance cars downtown:</strong> sports and lowered cars in tight downtown parking garages near Riverfront Park, where a flatbed with a low loading angle is the safer choice.</li>
+        <li><strong>Winter slide-offs:</strong> AWD cars that slid into a curb or ditch on the steep South Hill grades, or on US-2 west toward Spokane International Airport and Airway Heights.</li>
+        <li><strong>Spokane Valley:</strong> cars headed to a dealership or body shop along Sprague Ave, or broken down on I-90 between Argonne and Barker. See <a href="/towing-spokane-valley" class="text-red-500 hover:underline">Spokane Valley towing</a>.</li>
     </ul>
 
     <p class="mt-8">Call (509) 797-7999 when your vehicle needs a flatbed. You'll get the price on the phone before a truck is sent, and the tow is handled by local drivers who know proper loading and tie-down.</p>

@@ -31,11 +31,11 @@
         <li>Tire repair when possible</li>
         <li>Emergency tire service</li>
         <li>Roadside tire assistance</li>
-        <li>Mobile tire service — we come to you, wherever you're parked</li>
+        <li>Mobile tire service: a roadside tech comes to you, wherever you're parked</li>
     </ul>
 
     <h4 class="text-xl font-semibold mt-6 mb-3">Flat Tire With No Spare?</h4>
-    <p>More and more newer cars ship without a spare tire — just a sealant kit that can't fix a sidewall or a blowout. If you have a flat and no spare, we'll tow you to the tire shop of your choice on a <a href="/flatbed-towing">flatbed</a>, so you're not stuck waiting on a mobile repair that can't happen. Tell dispatch you have no spare when you call and we'll send the right truck the first time.</p>
+    <p>More and more newer cars ship without a spare tire — just a sealant kit that can't fix a sidewall or a blowout. If you have a flat and no spare, a <a href="/flatbed-towing">flatbed</a> can take your car to the tire shop of your choice, so you're not stuck waiting on a mobile repair that can't happen. Tell dispatch you have no spare when you call so the right truck is sent the first time.</p>
 
     <h3 class="text-2xl font-semibold mt-8 mb-4">Why Choose Spokane Towing for Lockouts & Flat Tires?</h3>
     <ul class="space-y-2">
@@ -45,6 +45,16 @@
         <li><strong>Licensed & Insured Operators:</strong> Work is done by licensed and insured local operators</li>
         <li><strong>All Vehicle Types:</strong> Cars, trucks, SUVs, and commercial vehicles</li>
         <li><strong>Fair Pricing:</strong> Transparent rates with no hidden fees</li>
+    </ul>
+
+    <h3 class="text-2xl font-semibold mt-8 mb-4">Where Spokane Drivers Get Locked Out or Get a Flat</h3>
+    <ul class="space-y-2">
+        <li><strong>Downtown Spokane:</strong> keys locked in the car in a parking garage or at a street meter near Riverfront Park and the Spokane Arena. Tell dispatch the garage name and level.</li>
+        <li><strong>Gonzaga &amp; the Logan neighborhood:</strong> student and visitor lockouts on campus-area streets and lots.</li>
+        <li><strong>Spokane International Airport:</strong> a dead key fob or a flat in airport parking after a trip. Give the lot name and row.</li>
+        <li><strong>Shopping lots:</strong> Northtown Mall on Division St in North Spokane, and the Spokane Valley Mall and Sprague Ave stores in Spokane Valley.</li>
+        <li><strong>Pothole flats:</strong> common in late winter and spring on Division St, on the older streets of the South Hill and Hillyard, and on the I-90 ramps. On the freeway, get fully onto the shoulder or take the next exit before you stop; if you're in a live lane or feel unsafe, call 911 first.</li>
+        <li><strong>Neighborhood driveways:</strong> Browne's Addition, the South Hill, North Spokane and Spokane Valley, any time of day or night.</li>
     </ul>
 
     <p class="mt-8">Don't let a lockout or flat tire ruin your day. Call (509) 797-7999 and we'll connect you with a local roadside tech who can unlock your car or change a flat tire. We serve all areas of Spokane, Spokane Valley, and surrounding communities.</p>
