@@ -1,6 +1,6 @@
 @extends('layouts.location-page')
 
-@section('title', 'Spokane Valley Towing 24/7 | Tow Truck from $200, Price Upfront')
+@section('title', 'Spokane Valley Towing 24/7 | Towing Spokane Valley from $200')
 
 @section('description', 'Need towing in Spokane Valley? 24/7 tow truck for I-90 (Argonne to Barker), Sprague, Greenacres & Millwood. From $200, price confirmed before dispatch. Call (509) 797-7999.')
 
