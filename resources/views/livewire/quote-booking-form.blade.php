@@ -1,223 +1,50 @@
-<div>
-    <form wire:submit.prevent="submit" class="space-y-6">
-        <!-- Customer Information -->
-        <div>
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Customer Information</h3>
-            <div class="space-y-4">
-                <div>
-                    <label for="customer_name" class="block text-sm font-medium text-gray-700 mb-2">
-                        Your Name
-                    </label>
-                    <input 
-                        type="text" 
-                        id="customer_name"
-                        wire:model.blur="customer_name"
-                        placeholder="John Doe"
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('customer_name') border-red-500 @enderror"
-                    >
-                    @error('customer_name') 
-                        <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                    @enderror
-                </div>
+<div class="form-layout">
+    <section class="form-intro">
+        <p class="eyebrow">Quote {{ $quote->quote_number }}</p>
+        <h1>Request your tow</h1>
+        <p>Estimated at <strong>${{ number_format($quote->total, 2) }}</strong> before tax. Call to confirm the price and pickup time.</p>
+        <a class="button button-call" href="tel:+15097977999"><x-icon name="phone"/> Call (509) 797-7999</a>
+        @include('partials.trip')
+        <a class="text-link" href="{{ route('quote.show', $quote) }}"><x-icon name="back"/> Back to quote</a>
+    </section>
 
-                <div>
-                    <label for="customer_phone" class="block text-sm font-medium text-gray-700 mb-2">
-                        Phone Number
-                    </label>
-                    <input 
-                        type="tel" 
-                        id="customer_phone"
-                        wire:model.blur="customer_phone"
-                        placeholder="(509) 797-7999"
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('customer_phone') border-red-500 @enderror"
-                    >
-                    @error('customer_phone') 
-                        <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div>
-                    <label for="customer_email" class="block text-sm font-medium text-gray-700 mb-2">
-                        Email Address
-                    </label>
-                    <input 
-                        type="email" 
-                        id="customer_email"
-                        wire:model.blur="customer_email"
-                        placeholder="john@example.com"
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('customer_email') border-red-500 @enderror"
-                    >
-                    @error('customer_email') 
-                        <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div>
-                    <label for="home_address" class="block text-sm font-medium text-gray-700 mb-2">
-                        Home Address
-                    </label>
-                    <input 
-                        type="text" 
-                        id="home_address"
-                        wire:model.blur="home_address"
-                        placeholder="Enter your home address"
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('home_address') border-red-500 @enderror"
-                    >
-                    @error('home_address') 
-                        <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                    @enderror
-                </div>
+    <form class="form-panel" wire:submit.prevent="submit" method="post">
+        <h2>Contact details</h2>
+        <p>We save your changes to this quote as you go.</p>
+        <noscript><p>Please call us or enable JavaScript to continue.</p></noscript>
+        <x-form-input field="customer_name" label="Full name" autocomplete="name" required minlength="2" maxlength="255"/>
+        <x-form-input field="customer_phone" label="Phone" type="tel" autocomplete="tel" required minlength="10" maxlength="20"/>
+        <x-form-input field="customer_email" label="Email" type="email" autocomplete="email" required maxlength="255"/>
+        <x-form-input field="home_address" label="Home address" autocomplete="street-address" required minlength="5" maxlength="255"/>
+        <h2>Vehicle details</h2>
+        <div class="form-row">
+            <x-form-input field="vehicle_year" label="Year" type="number" inputmode="numeric" required min="1900" :max="now()->year + 1"/>
+            <x-form-input field="vehicle_make" label="Make" required minlength="2" maxlength="255"/>
+            <x-form-input field="vehicle_model" label="Model" required maxlength="255"/>
+        </div>
+        <div class="form-field">
+            <label for="problem">What happened?</label>
+            <select id="problem" wire:model.live="problem" required>
+                <option value="">Choose a problem</option>
+                <option value="accident">Accident</option>
+                <option value="breakdown">Breakdown or won’t start</option>
+                <option value="flat_tire">Flat tire</option>
+                <option value="stuck">Stuck or off the road</option>
+                <option value="other">Other</option>
+            </select>
+            @error('problem')<p role="alert">{{ $message }}</p>@enderror
+        </div>
+        @if ($problem === 'other')
+            <div class="form-field">
+                <label for="problem_other">Describe the problem</label>
+                <textarea id="problem_other" wire:model.blur="problem_other" rows="3" required></textarea>
+                @error('problem_other')<p role="alert">{{ $message }}</p>@enderror
             </div>
-        </div>
-
-        <!-- Vehicle Information -->
-        <div>
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Vehicle Information</h3>
-            <div class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label for="vehicle_year" class="block text-sm font-medium text-gray-700 mb-2">
-                            Year
-                        </label>
-                        <input 
-                            type="number" 
-                            id="vehicle_year"
-                            wire:model.blur="vehicle_year"
-                            placeholder="2020"
-                            min="1900"
-                            max="{{ date('Y') + 1 }}"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('vehicle_year') border-red-500 @enderror"
-                        >
-                        @error('vehicle_year') 
-                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label for="vehicle_make" class="block text-sm font-medium text-gray-700 mb-2">
-                            Make
-                        </label>
-                        <input 
-                            type="text" 
-                            id="vehicle_make"
-                            wire:model.blur="vehicle_make"
-                            placeholder="Toyota"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('vehicle_make') border-red-500 @enderror"
-                        >
-                        @error('vehicle_make') 
-                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label for="vehicle_model" class="block text-sm font-medium text-gray-700 mb-2">
-                            Model
-                        </label>
-                        <input 
-                            type="text" 
-                            id="vehicle_model"
-                            wire:model.blur="vehicle_model"
-                            placeholder="Camry"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('vehicle_model') border-red-500 @enderror"
-                        >
-                        @error('vehicle_model') 
-                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                        @enderror
-                    </div>
-                </div>
-
-                <div>
-                    <label for="problem" class="block text-sm font-medium text-gray-700 mb-2">
-                        What's the problem?
-                    </label>
-                    <select 
-                        id="problem"
-                        wire:model.live="problem"
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('problem') border-red-500 @enderror"
-                    >
-                        <option value="">Select a problem</option>
-                        <option value="accident">Accident</option>
-                        <option value="breakdown">Breakdown/Won't start</option>
-                        <option value="flat_tire">Flat tire</option>
-                        <option value="stuck">Stuck/Off-road</option>
-                        <option value="other">Other</option>
-                    </select>
-                    @error('problem') 
-                        <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                @if($problem === 'other')
-                <div>
-                    <label for="problem_other" class="block text-sm font-medium text-gray-700 mb-2">
-                        Please describe the problem
-                    </label>
-                    <textarea 
-                        id="problem_other"
-                        wire:model.blur="problem_other"
-                        rows="3"
-                        placeholder="Describe the issue..."
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('problem_other') border-red-500 @enderror"
-                    ></textarea>
-                    @error('problem_other') 
-                        <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
-                    @enderror
-                </div>
-                @endif
-            </div>
-        </div>
-
-        <!-- Submit Buttons -->
-        <div class="flex gap-4 pt-4">
-            <button 
-                type="submit"
-                class="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition font-semibold disabled:opacity-50"
-                wire:loading.attr="disabled"
-            >
-                <span wire:loading.remove>Confirm Booking</span>
-                <span wire:loading>Processing...</span>
-            </button>
-            <a 
-                href="/"
-                class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-300 transition font-semibold text-center"
-            >
-                Cancel
-            </a>
-        </div>
+        @endif
+        <button type="submit" class="button button-ink" wire:loading.attr="disabled" wire:target="submit">
+            <span wire:loading.remove wire:target="submit">Send booking request</span>
+            <span wire:loading wire:target="submit">Sending…</span>
+            <x-icon name="arrow"/>
+        </button>
     </form>
-
-    <!-- Data saving indicator -->
-    <div 
-        wire:loading 
-        class="fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg"
-    >
-        Saving...
-    </div>
 </div>
-
-@push('scripts')
-<script>
-// Initialize Google Places Autocomplete for home address
-function initializeAutocomplete() {
-    const input = document.getElementById('home_address');
-    if (input && typeof google !== 'undefined') {
-        const autocomplete = new google.maps.places.Autocomplete(input, {
-            types: ['geocode'],
-            componentRestrictions: { country: 'us' }
-        });
-
-        // Update Livewire when place is selected
-        autocomplete.addListener('place_changed', function() {
-            const place = autocomplete.getPlace();
-            if (place.formatted_address) {
-                @this.set('home_address', place.formatted_address);
-            }
-        });
-    }
-}
-
-// Initialize on page load and after Livewire updates
-window.addEventListener('load', initializeAutocomplete);
-document.addEventListener('livewire:navigated', initializeAutocomplete);
-</script>
-@endpush

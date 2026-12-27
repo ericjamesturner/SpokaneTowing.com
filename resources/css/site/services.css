@@ -1,0 +1,66 @@
+.local-crumb { padding-top: 22px; border-top: 1px solid var(--hairline); }
+.local-crumb .breadcrumb { margin-bottom: 0; }
+.local-crumb + .section { padding-top: 32px; }
+.directory-heading.has-art .spokane-map { border-radius: 17px; height: 320px; }
+.guide-heading { background: var(--paper); padding: 26px 0 42px; }
+.guide-heading h1, .guide-heading p { max-width: 860px; }
+.guide-heading h1 { font-size: clamp(2.45rem, 4.5vw, 4.35rem); }
+.guide-heading p { font-size: clamp(1.05rem,1.32vw,1.24rem); line-height: 1.5; margin-top: 20px; text-wrap: pretty; letter-spacing: -.014em; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.guide-actions .button-ghost { background: #fff; }
+.guide-actions .button-ink { background: var(--ink); }
+.service-index .directory-list { margin-top: 22px; }
+.coverage { background: var(--mist); }
+.coverage p, .coverage button { margin-top: 14px; }
+.service-body { padding-block: clamp(40px, 4.7vw, 78px) var(--space); }
+.prose { color: var(--copy); font-size: 1.05rem; line-height: 1.68; overflow-wrap: anywhere; }
+.prose > * + * { margin-top: 16px; }
+.prose h2, .related h2 { font-size: clamp(1.88rem, 2.56vw, 2.52rem); line-height: 1.1; text-wrap: pretty; }
+.prose h2:not(:first-child) { margin-top: 40px; }
+.prose h3 { font-size: 1.46rem; margin-top: 28px; text-wrap: pretty; }
+.prose ul, .prose ol { padding-left: 1.35rem; }
+.prose li { padding-left: 4px; }
+.prose li + li { margin-top: 10px; }
+.prose li::marker { color: var(--action); font-weight: 600; }
+.prose .text-link { color: var(--ink); text-decoration: none; }
+.prose .button { color: white; text-decoration: none; }
+.prose .note { background: var(--mist); padding: clamp(21px, 2.3vw, 34px); margin-block: 30px; border-radius: 16px; }
+.prose .note > * + * { margin-top: 12px; }
+.prose .note h2 { font-size: 1.6rem; }
+.prose .sources { color: var(--dim); font-size: .91rem; }
+.rates { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.rates th, .rates td { text-align: left; border-bottom: 1px solid var(--hairline); padding: 12px; }
+.rates thead th { background: var(--mist); font-size: .9rem; }
+.rates :is(th,td):last-child { text-align: right; font-weight: 600; color: var(--ink); }
+.rates caption { text-align: left; padding: 0 0 16px; }
+.nearby { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.related { background: var(--mist); border-radius: 18px; padding: clamp(22px,2.2vw,34px); }
+.related h2 { margin-bottom: 14px; font-size: 1.65rem; }
+.related a, .nearby a { font-size: 1rem; text-decoration: none; font-weight: 600; display: flex; justify-content: space-between; align-items: center; padding-block: 14px; color: var(--ink); line-height: 1.4; gap: 12px; }
+.related a:hover, .nearby a:hover { color: var(--link); }
+.related a + a, .nearby a { border-top: 1px solid var(--hairline); }
+.related .icon, .nearby .icon { width: 17px; color: var(--action); }
+.related a:last-child { padding-bottom: 0; }
+@media (max-width: 1023px) {
+    .directory-heading .spokane-map { display: none; }
+    .related { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+    .related h2 { grid-column: 1 / -1; }
+    .related a:first-of-type { border-top: 1px solid var(--hairline); }
+    .related a:last-child { padding-bottom: 14px; }
+}
+@media (max-width: 759px) {
+    .guide-actions { gap: 10px; }
+    .guide-actions .button { width: 100%; }
+    .local-crumb { padding-top: 12px; }
+    .local-crumb + .section { padding-top: 22px; }
+    .related, .nearby { grid-template-columns: 1fr; }
+    .prose { font-size: 1rem; line-height: 1.6; }
+    .prose h2:not(:first-child) { margin-top: 31px; }
+    .prose h3 { font-size: 1.3rem; margin-top: 22px; }
+    .rates td, .rates th { padding: 12px 7px; }
+    .rates { font-size: .93rem; }
+    .rates thead th { font-size: .85rem; }
+}
+@media (max-width: 400px) {
+    .rates :is(td,th):nth-child(2) { display: none; }
+}

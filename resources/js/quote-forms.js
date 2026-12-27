@@ -1,68 +1,127 @@
-// Keep address lookup off the critical rendering path. Plain addresses still work
-// when Maps is unavailable, and geolocation is requested only by its button.
+import { coordinates, getLocation, locationError, nearbyAddress } from './location';
+
+// Keep Maps off the initial loading path. Both fields stay editable when the
+// Places library is blocked, slow to load, or not configured.
 const initialized = new WeakSet();
 let placesPromise;
-
-export async function enhanceQuoteForm(form) {
+async function enablePlaces(scope) {
     if (!window.google?.maps?.importLibrary) return;
-
     try {
-        placesPromise ??= window.google.maps.importLibrary('places');
+        placesPromise ??= google.maps.importLibrary('places');
         const { Autocomplete } = await placesPromise;
-        for (const input of form.querySelectorAll('input[name="from"], input[name="to"]')) {
+        for (const input of scope.querySelectorAll('input[name="from"], input[name="to"], #home_address')) {
             if (initialized.has(input)) continue;
-            new Autocomplete(input, {
+            const autocomplete = new Autocomplete(input, {
                 bounds: { south: 46.2088, west: -118.8760, north: 49.1088, east: -116.0760 },
                 componentRestrictions: { country: 'us' },
                 fields: ['formatted_address'],
-                strictBounds: false,
+            });
+            autocomplete.addListener('place_changed', () => {
+                const address = autocomplete.getPlace()?.formatted_address;
+                if (address) {
+                    input.value = address;
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                }
             });
             initialized.add(input);
         }
     } catch {
         placesPromise = undefined;
-        // A Maps failure must never prevent manual entry or a normal form POST.
     }
 }
 
-document.addEventListener('focusin', (event) => {
-    const form = event.target.closest('[data-quote-form]');
-    if (form) enhanceQuoteForm(form);
-});
-
-document.addEventListener('pointerdown', (event) => {
-    const form = event.target.closest('[data-quote-form]');
-    if (form) enhanceQuoteForm(form);
-}, { passive: true });
-
-// Handle autofocus / restored focus before the module finished loading.
-const activeForm = document.activeElement?.closest('[data-quote-form]');
-if (activeForm) enhanceQuoteForm(activeForm);
-
-window.detectLocation = async (fieldId) => {
-    const input = document.getElementById(fieldId);
-    if (!input) return;
-    const manualEntry = () => {
-        window.alert('Unable to find your location. Please enter your address manually.');
-        input.focus();
-    };
-    if (!navigator.geolocation || !window.google?.maps?.importLibrary) {
-        manualEntry();
-        return;
+function bindPickup(form) {
+    const input = form.elements.from;
+    const gps = form.querySelector('[data-gps]');
+    const message = form.querySelector('[data-gps-message]');
+    const next = form.querySelector('[data-next]');
+    let request = 0;
+    function reset() {
+        request++;
+        gps.disabled = next.disabled = false;
+        message.textContent = '';
     }
-    navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+    input.addEventListener('input', reset);
+    gps.hidden = false;
+    gps.addEventListener('click', async () => {
+        const id = ++request;
+        gps.disabled = next.disabled = true;
+        message.textContent = 'Finding your pickup…';
         try {
-            const { Geocoder } = await window.google.maps.importLibrary('geocoding');
-            const response = await new Geocoder().geocode({
-                location: { lat: coords.latitude, lng: coords.longitude },
-            });
-            const address = response.results?.[0]?.formatted_address;
-            if (!address) return manualEntry();
-            input.value = address;
+            const coords = await getLocation();
+            if (id !== request) return;
+            const address = await nearbyAddress(coords);
+            if (id !== request) return;
+            input.value = address || coordinates(coords);
             input.dispatchEvent(new Event('input', { bubbles: true }));
             input.dispatchEvent(new Event('change', { bubbles: true }));
-        } catch {
-            manualEntry();
+            message.textContent = address
+                ? 'Approximate address from Google Maps. Check your pickup before continuing.'
+                : 'Using GPS coordinates for pickup. Check your location before continuing.';
+        } catch (error) {
+            if (id !== request) return;
+            reset();
+            message.textContent = locationError(error) + ' Enter a nearby address or business.';
+            input.focus();
         }
-    }, manualEntry, { timeout: 10000, maximumAge: 60000 });
-};
+    });
+}
+
+function setupQuote(form) {
+    const route = form.querySelector('[data-route]');
+    const contact = form.querySelector('[data-contact]');
+    const next = form.querySelector('[data-next]');
+    const back = form.querySelector('[data-back]');
+    const caption = form.querySelector('.quote-caption');
+    const submit = form.querySelector('[data-submit]');
+    const submitText = submit.querySelector('span');
+
+    // Start with an ordinary four-input POST. Enhance it into two short steps
+    // only after the module is available, keeping the same field names and URL.
+    function showRoute(editing) {
+        route.hidden = next.hidden = caption.hidden = !editing;
+        contact.hidden = back.hidden = editing;
+        for (const field of contact.querySelectorAll('input')) field.disabled = editing;
+    }
+    function advance() {
+        if (next.disabled || !form.reportValidity()) return;
+        showRoute(false);
+        form.elements.name.focus();
+    }
+    next.addEventListener('click', advance);
+    back.addEventListener('click', () => {
+        showRoute(true);
+        form.elements.from.focus();
+    });
+    form.addEventListener('submit', event => {
+        if (!route.hidden || submit.disabled) {
+            event.preventDefault();
+            if (!route.hidden) advance();
+            return;
+        }
+        submit.disabled = true;
+        submitText.textContent = 'Calculating…';
+    });
+    window.addEventListener('pageshow', () => {
+        showRoute(!route.hidden);
+        submit.disabled = false;
+        submitText.textContent = 'Get instant quote';
+    });
+    showRoute(true);
+    bindPickup(form);
+    route.addEventListener('focusin', event => {
+        if (event.target.matches('input')) enablePlaces(form);
+    });
+    if (route.contains(document.activeElement)) enablePlaces(form);
+    form.querySelector('[data-form-errors]')?.focus();
+}
+
+for (const form of document.querySelectorAll('[data-quote-form]')) setupQuote(form);
+
+document.querySelector('#home_address')?.addEventListener('focus', event => enablePlaces(event.target.form));
+
+const routeMap = document.querySelector('[data-directions]');
+if (routeMap && window.google?.maps?.importLibrary) {
+    import('./quote-map').then(({ drawRoute }) => drawRoute(routeMap));
+}

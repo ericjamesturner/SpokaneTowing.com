@@ -20,17 +20,20 @@ class QuoteBookingForm extends Component
     public $problem = '';
     public $problem_other = '';
     
-    protected $rules = [
-        'customer_name' => 'required|min:2',
-        'customer_phone' => 'required|min:10',
-        'customer_email' => 'required|email',
-        'home_address' => 'required|min:5',
-        'vehicle_year' => 'required|numeric|min:1900|max:2025',
-        'vehicle_make' => 'required|min:2',
-        'vehicle_model' => 'required|min:1',
-        'problem' => 'required',
-        'problem_other' => 'required_if:problem,other',
-    ];
+    protected function rules(): array
+    {
+        return [
+            'customer_name' => 'required|min:2',
+            'customer_phone' => 'required|min:10',
+            'customer_email' => 'required|email',
+            'home_address' => 'required|min:5',
+            'vehicle_year' => 'required|integer|min:1900|max:'.(now()->year + 1),
+            'vehicle_make' => 'required|min:2',
+            'vehicle_model' => 'required|min:1',
+            'problem' => 'required',
+            'problem_other' => 'required_if:problem,other',
+        ];
+    }
 
     public function mount(Quote $quote)
     {

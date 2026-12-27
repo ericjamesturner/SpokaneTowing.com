@@ -1,0 +1,99 @@
+.dial { text-align: center; }
+.dial p { font-size: .9rem; margin-top: 11px; line-height: 1.4; text-wrap: balance; }
+.spokane-map { position: relative; overflow: hidden; border-radius: inherit; background: #e9eff0; }
+.spokane-map picture { display: block; width: 100%; height: 100%; }
+.spokane-map img { height: 100%; width: 100%; object-fit: cover; object-position: center 38%; }
+.spokane-map small { display: block; position: absolute; right: 0; bottom: 0; background: #ffffffe6; padding: 1px 18px 2px 8px; font-size: .65rem; }
+.spokane-map small a:hover { text-decoration: underline; }
+.spokane-map button, .locate-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: .94rem;
+    font-weight: 600;
+    letter-spacing: -.015em;
+}
+.spokane-map button { position: absolute; right: 20px; top: 20px; padding: 10px 17px; background: #fff; box-shadow: 0 3px 9px #0b274422; border-radius: 100px; }
+.spokane-map button .icon, .locate-link .icon { color: #1168b3; }
+.locate-link { display: none; }
+.home-links { display: grid; grid-template-columns: repeat(4,1fr); border-block: 1px solid var(--hairline); }
+.home-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(.9rem, 1.12vw, 1.07rem);
+    letter-spacing: -.02em;
+    font-weight: 600;
+    min-height: 88px;
+}
+.home-links .icon { width: 18px; color: var(--action); }
+@media (hover:hover) {
+    .home-links a:hover, .locate-link:hover, .spokane-map button:hover { color: var(--link); }
+}
+@media (max-width: 919px) {
+    .home-links { grid-template-columns: repeat(2,1fr); }
+    .home-links a { min-height: 60px; }
+    .home-nav.dial-visible:has(:where(.locate-link:not([hidden]))) .header-call { display: none; }
+    .home-nav .header-call { background: var(--action); }
+    .home-nav.dial-visible .locate-link { display: inline-flex; margin-left: auto; }
+}
+@media (max-width: 759px) {
+    .dial p { font-size: .84rem; margin-top: 10px; }
+    .home-nav .locate-link { gap: 6px; font-size: .88rem; }
+    .home-nav .locate-link .icon { color: var(--action); }
+    .home-links { grid-template-columns: 1fr; }
+    .home-links a { justify-content: space-between; font-size: 1rem; }
+    .home-links a + a { border-top: 1px solid var(--hairline); }
+}
+@media (max-width: 355px) {
+    .home-nav .locate-link { font-size: .8rem; gap: 4px; }
+}
+.guide-links { display: flex; justify-content: center; gap: 10px 36px; margin-top: 24px; flex-wrap: wrap; }
+.guide-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: .94rem; }
+.guide-links .icon { color: var(--action); width: 17px; }
+.area-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-top: 18px; }
+.area-shortcuts a { color: var(--link); min-height: 38px; display: flex; align-items: center; }
+
+@media (hover: hover) {
+    .guide-links a:hover, .area-shortcuts a:hover { color: var(--link); }
+}
+@media (max-width: 759px) {
+    .guide-links { order: 2; gap: 0 18px; margin-top: 6px; }
+    .guide-links a { font-size: .84rem; gap: 4px; }
+    .area-shortcuts a { min-height: 44px; }
+}
+
+.tow-answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(26px, 4vw, 68px); }
+.tow-answers h2 { font-size: clamp(1.55rem, 2vw, 2rem); }
+.tow-answers p { margin-top: 12px; text-wrap: pretty; }
+.faq-heading { padding-top: 26px; }
+.faq-actions { display: flex; gap: 16px 36px; padding-bottom: var(--space); }
+@media (max-width: 879px) {
+    .tow-answers { grid-template-columns: 1fr; }
+    .tow-answers p { margin-top: 8px; }
+    .faq-heading + .tow-answers { padding-block: 30px; }
+    .faq-actions { flex-direction: column; gap: 10px; }
+}
+
+.tow-answers h2 { position: relative; padding-top: 22px; }
+.tow-answers h2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 1px;
+    width: 36px;
+    height: 5px;
+    background: var(--orange);
+    transform: skew(-18deg);
+}
+@media (max-width: 879px) {
+    .tow-answers h2 { padding-top: 0; }
+    .tow-answers h2::before { display: none; }
+    .tow-answers > div + div { border-top: 1px solid var(--hairline); padding-top: 22px; }
+    .tow-answers { gap: 22px; }
+    .faq-heading h1 { font-size: clamp(2.44rem,9.6vw,3.42rem); }
+}

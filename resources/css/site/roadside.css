@@ -1,0 +1,138 @@
+/* The picture stays in the same place while its small details respond to selection. */
+.service-art {
+    display: grid;
+    place-items: end center;
+    height: var(--art-height);
+    width: 100%;
+}
+.art-object {
+    position: relative;
+    width: 100%;
+    height: var(--art-height);
+    filter: drop-shadow(0 3px 2px #081b361a);
+}
+.art-object img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.art-truck .art-object { width: 99%; height: auto; max-width: calc(var(--art-height) * 2.2); margin-bottom: 3%; }
+.art-truck img, .art-stuck img { height: auto; }
+.art-truck img { aspect-ratio: 540/236; }
+.art-stuck .art-object { height: auto; width: 89%; max-width: calc(var(--art-height) * 1.55); }
+.art-stuck img { aspect-ratio: 518/330; }
+.art-battery .art-object { width: calc(var(--art-height) * .93); }
+.art-key .art-object { width: calc(var(--art-height) * 1.12); }
+.art-tire .art-object { width: calc(var(--art-height) * .94); }
+.art-gas .art-object { width: calc(var(--art-height) * .98); }
+.art-object picture { display: contents; }
+.art-object > :not(picture) { position: absolute; pointer-events: none; }
+.beacon {
+    width: 18%; height: 8%; left: 30.5%; top: 4%;
+    background: #ffeb92;
+    box-shadow: 0 0 5px 2px #ffb812, 0 0 9px 4px #ffb81173;
+    border-radius: 3px 3px 0 0;
+}
+.charge { width: 35%; top: -4%; left: 32%; fill: #ffb711; stroke: #955021; stroke-width: 1.6; stroke-linejoin: round; }
+.air, .signal { stroke-linecap: round; stroke-width: 3.8; fill: none; }
+.air { width: 34%; bottom: 9%; left: -29%; stroke: #607f9b; }
+.signal { width: 48%; top: 0; left: -14%; stroke: #1769a3; }
+.fuel-drop { top: 6%; left: -4%; width: 12%; aspect-ratio: 1; background: #db7500; border-radius: 2% 50% 50%; transform: rotate(45deg); }
+.snow { top: -16%; left: 0; width: 94%; fill: #fff; stroke: #84b7d7; stroke-width: 1; }
+.beacon, .charge, .signal path, .fuel-drop, .snow circle, .air { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .art-truck { --delay: .28s; }
+    .art-battery { --delay: .92s; }
+    .art-tire { --delay: 1.48s; }
+    .art-key { --delay: 2.02s; }
+    .art-gas { --delay: 2.6s; }
+    .art-stuck { --delay: 3.1s; }
+    .art-object { transition: transform .32s cubic-bezier(.25,.86,.28,1.3); }
+    .option-list label:has(:focus-visible) .art-object { transform: translateY(-3px); }
+    @media (hover: hover) {
+        .option-list label:hover .art-object { transform: translateY(-4px); }
+    }
+    .option-list label:active .art-object { transform: translateY(1px); transition-duration: .1s; }
+    .beacon { animation: beacon .96s ease-in-out var(--delay); }
+    .charge { animation: spark .64s ease-in-out var(--delay); }
+    .air { animation: puff .8s ease-out var(--delay); }
+    .signal path { animation: unlock .54s ease-out var(--delay); }
+    .signal path:nth-child(2) { animation-delay: calc(var(--delay) + .12s); }
+    .signal path:nth-child(3) { animation-delay: calc(var(--delay) + .24s); }
+    .fuel-drop { animation: drip .96s ease-in var(--delay); }
+    .snow circle { animation: snow 1.2s ease-in-out var(--delay); }
+    .snow circle:nth-child(even) { animation-delay: calc(var(--delay) + .22s); }
+    .art-object :is(.beacon, .charge, .air, .signal path, .fuel-drop, .snow circle) { animation-fill-mode: both; }
+    .issue-answer > div { animation: answer-in .23s ease-out; }
+}
+@keyframes beacon {
+    0%, 45%, 100% { opacity: 0; }
+    20%, 67% { opacity: 1; }
+}
+@keyframes spark {
+    0% { opacity: 0; transform: translateY(4px); }
+    26%, 62% { opacity: 1; transform: translateY(-2px); }
+    100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes puff {
+    0% { opacity: 0; transform: translateX(4px); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-4px,-2px); }
+}
+@keyframes unlock {
+    0%, 100% { opacity: 0; }
+    25%, 60% { opacity: 1; }
+}
+@keyframes drip {
+    0% { opacity: 0; transform: rotate(45deg); }
+    22%, 68% { opacity: 1; }
+    46% { transform: translateY(3px) rotate(45deg); }
+    100% { opacity: 0; transform: translateY(21px) rotate(45deg); }
+}
+@keyframes snow {
+    0% { opacity: 0; transform: translate(0,-6px); }
+    40%, 70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-8px,18px); }
+}
+@keyframes answer-in {
+    from { opacity: .7; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Two warm glints across the actual light bar. Keep the metalwork, text
+   and controls still, including when the photo switches on a touch. */
+.lightbar {
+    position: absolute;
+    left: 54.7%;
+    top: 21.5%;
+    width: 10.7%;
+    height: 2.1%;
+    transform: rotate(-3.5deg);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+.lightbar::before, .lightbar::after {
+    position: absolute;
+    content: '';
+    width: 43%;
+    height: 100%;
+    background: #ffe2a0;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 3px #ffce54, 0 0 18px 6px #ff9a26, 0 0 32px 12px #fa6d054d;
+    opacity: 0;
+}
+.lightbar::before { left: 0; }
+.lightbar::after { right: 0; }
+@media (max-width: 919px) {
+    .lightbar { left: 43.5%; width: 14%; top: 56.7%; height: 1.1%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .lightbar::before, .lightbar::after { animation: running-light 2.1s .3s ease-in-out 2; }
+    .lightbar::after { animation-delay: .66s; }
+    .road-scene { animation: arrival .34s ease-out; }
+    .rescue h1 > :not(.sr-only) { animation: answer-in .22s ease-out; }
+}
+@keyframes running-light {
+    0%, 31%, 100% { opacity: 0; }
+    14% { opacity: 1; }
+}
+@keyframes arrival {
+    from { opacity: .68; }
+    to { opacity: 1; }
+}

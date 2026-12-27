@@ -1,4 +1,6 @@
+import './directory';
 import './quote-forms';
+import './navigation';
 
 // Conversion events go to Clarity and to our own analytics (partials/analytics).
 // Never attach customer input, addresses, phone numbers, quote IDs or URL
@@ -16,7 +18,7 @@ const placementOf = (element) => {
 };
 
 document.addEventListener('click', (event) => {
-    const call = event.target.closest('a[href^="tel:"]');
+    const call = event.target.closest('a[href="tel:+15097977999"]');
     if (call) {
         window.clarity?.('event', 'call_click');
         track('Call Click', { placement: placementOf(call) });
@@ -34,14 +36,7 @@ document.addEventListener('input', (event) => {
 });
 
 document.addEventListener('submit', (event) => {
-    if (event.target.closest('[data-quote-form]')) {
+    if (!event.defaultPrevented && event.target.closest('[data-quote-form]')) {
         track('Quote Form Submit');
     }
 });
-
-const header = document.getElementById('main-header');
-if (header) {
-    window.addEventListener('scroll', () => {
-        header.classList.toggle('py-2', window.scrollY > 100);
-    }, { passive: true });
-}

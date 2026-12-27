@@ -8,13 +8,21 @@
       "name": "Spokane Towing",
       "url": "https://spokanetowing.com",
       "telephone": "+15097977999",
+      "sameAs": [
+        "https://bsky.app/profile/spokanetowing.com",
+        "https://mastodon.social/@spokanetowing",
+        "https://www.tumblr.com/spokanetowing",
+        "https://linktr.ee/spokanetowing",
+        "https://spokanetowing.substack.com",
+        "https://www.listspokane.com/listings/spokane-towing"
+      ],
       "logo": {
         "@@type": "ImageObject",
-        "url": "https://spokanetowing.com/images/header-logo-640.webp",
+        "url": "https://spokanetowing.com/images/spokane-towing.webp",
         "width": 640,
-        "height": 130
+        "height": 161
       },
-      "image": "https://spokanetowing.com/images/og-image.jpg",
+      "image": "https://spokanetowing.com/images/spokane-towing-social.jpg",
       "contactPoint": {
         "@@type": "ContactPoint",
         "telephone": "+15097977999",

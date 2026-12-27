@@ -13,11 +13,11 @@ class QuoteController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'from' => 'required|min:5',
-            'to' => 'required|min:5',
+            'from' => 'required|string|min:5|max:255',
+            'to' => 'required|string|min:5|max:255',
             'name' => 'nullable|string|max:255',
             'phone' => 'nullable|string|max:20',
-        ]);
+        ], [], ['from' => 'pickup location', 'to' => 'drop-off location']);
 
         $fromAddress = $request->input('from');
         $toAddress = $request->input('to');
@@ -28,26 +28,23 @@ class QuoteController extends Controller
             // Get coordinates for pickup location to check service area
             $pickupCoords = $this->getCoordinates($fromAddress);
             if (! $pickupCoords) {
-                return redirect()->route('quote.error')
-                    ->with('error', 'Unable to find pickup location. Please enter a valid address.')
-                    ->with('analytics', ['event' => 'Quote Error', 'props' => ['reason' => 'pickup_not_found']]);
+                return $this->retryQuote($request, 'pickup_not_found',
+                    'We couldn’t locate the pickup. Try a street address with the city and state, or call with a nearby landmark.');
             }
 
             // Check if pickup is within service area
             $distanceFromSpokane = $this->calculateDistanceFromSpokane($pickupCoords['lat'], $pickupCoords['lng']);
             if ($distanceFromSpokane > config('towing.service_area.max_pickup_distance')) {
-                return redirect()->route('quote.error')
-                    ->with('error', 'Pickup location is outside our service area. Please call us at (509) 797-7999 for assistance.')
-                    ->with('analytics', ['event' => 'Quote Error', 'props' => ['reason' => 'outside_service_area']]);
+                return $this->retryQuote($request, 'outside_service_area',
+                    'This pickup is outside our online quote area. Call to check availability and pricing for this trip.');
             }
 
             // Calculate distance between pickup and dropoff
             $result = $this->calculateDistance($fromAddress, $toAddress);
 
             if (! $result) {
-                return redirect()->route('quote.error')
-                    ->with('error', 'Unable to calculate distance. Please check the addresses and try again.')
-                    ->with('analytics', ['event' => 'Quote Error', 'props' => ['reason' => 'distance_failed']]);
+                return $this->retryQuote($request, 'distance_failed',
+                    'We couldn’t find a driving route. Check both locations or call us for an estimate.');
             }
 
             $distance = (int) ceil($result['distance']);
@@ -93,12 +90,19 @@ class QuoteController extends Controller
                 ]);
 
         } catch (\Exception $e) {
-            Log::error('Quote creation failed: '.$e->getMessage());
+            Log::error('Quote creation failed', ['exception_type' => $e::class]);
 
-            return redirect()->route('quote.error')
-                ->with('error', 'Something went wrong. Please try again or call us at (509) 797-7999.')
-                ->with('analytics', ['event' => 'Quote Error', 'props' => ['reason' => 'server_error']]);
+            return $this->retryQuote($request, 'server_error',
+                'The estimate service didn’t respond. Please try again or call to get your price.');
         }
+    }
+
+    private function retryQuote(Request $request, string $reason, string $message)
+    {
+        return redirect()->route('quote.error')
+            ->withInput($request->only('from', 'to', 'name', 'phone'))
+            ->with('error', $message)
+            ->with('analytics', ['event' => 'Quote Error', 'props' => ['reason' => $reason]]);
     }
 
     public function show(Quote $quote)
@@ -129,9 +133,9 @@ class QuoteController extends Controller
         if ($response->successful()) {
             $data = $response->json();
 
-            if ($data['status'] == 'OK' && $data['rows'][0]['elements'][0]['status'] == 'OK') {
-                $element = $data['rows'][0]['elements'][0];
-
+            $element = $data['rows'][0]['elements'][0] ?? [];
+            if (($data['status'] ?? null) === 'OK' && ($element['status'] ?? null) === 'OK'
+                && is_numeric($element['distance']['value'] ?? null) && is_numeric($element['duration']['value'] ?? null)) {
                 return [
                     'distance' => round($element['distance']['value'] * 0.000621371, 1),
                     'duration' => round($element['duration']['value'] / 60),
@@ -150,6 +154,16 @@ class QuoteController extends Controller
             return null;
         }
 
+        // GPS may work on a highway where the browser cannot find a street
+        // address. Check that pickup against the same radius before routing.
+        if (preg_match('/^(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)$/', $address, $point)) {
+            if (abs((float) $point[1]) > 90 || abs((float) $point[2]) > 180) {
+                return null;
+            }
+
+            return ['lat' => (float) $point[1], 'lng' => (float) $point[2]];
+        }
+
         $response = Http::timeout(10)->get('https://maps.googleapis.com/maps/api/geocode/json', [
             'address' => $address,
             'key' => $apiKey,
@@ -158,9 +172,8 @@ class QuoteController extends Controller
         if ($response->successful()) {
             $data = $response->json();
 
-            if ($data['status'] == 'OK' && count($data['results']) > 0) {
-                $location = $data['results'][0]['geometry']['location'];
-
+            $location = $data['results'][0]['geometry']['location'] ?? [];
+            if (($data['status'] ?? null) === 'OK' && is_numeric($location['lat'] ?? null) && is_numeric($location['lng'] ?? null)) {
                 return ['lat' => $location['lat'], 'lng' => $location['lng']];
             }
         }
@@ -218,8 +231,10 @@ class QuoteController extends Controller
     private function buildQuoteEmailHtml($quote)
     {
         $quotedAt = $quote->quoted_at->format('M j, Y g:i A');
-        $customerName = $quote->customer_name ?? 'Not provided';
-        $customerPhone = $quote->customer_phone ?? 'Not provided';
+        $customerName = e($quote->customer_name ?? 'Not provided');
+        $customerPhone = e($quote->customer_phone ?? 'Not provided');
+        $pickup = e($quote->from_address);
+        $dropoff = e($quote->to_address);
 
         return <<<HTML
 <!DOCTYPE html>
@@ -284,13 +299,13 @@ class QuoteController extends Controller
                                             <tr>
                                                 <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
                                                     <span style="color: #6b7280; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Pickup Location</span><br>
-                                                    <span style="color: #1f2937; font-size: 15px; font-weight: 500;">{$quote->from_address}</span>
+                                                    <span style="color: #1f2937; font-size: 15px; font-weight: 500;">{$pickup}</span>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
                                                     <span style="color: #6b7280; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Drop-off Location</span><br>
-                                                    <span style="color: #1f2937; font-size: 15px; font-weight: 500;">{$quote->to_address}</span>
+                                                    <span style="color: #1f2937; font-size: 15px; font-weight: 500;">{$dropoff}</span>
                                                 </td>
                                             </tr>
                                             <tr>

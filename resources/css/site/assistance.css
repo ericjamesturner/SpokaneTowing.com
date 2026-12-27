@@ -1,0 +1,301 @@
+/* The actual radio state drives title, photo, call and estimate together.
+   No permission, network request or script is required to choose a problem. */
+.masthead:has([value="truck"]:checked) { --truck: block; }
+.masthead:has([value="battery"]:checked) { --battery: block; }
+.masthead:has([value="tire"]:checked) { --tire: block; }
+.masthead:has([value="key"]:checked) { --key: block; }
+.masthead:has([value="gas"]:checked) { --gas: block; }
+.masthead:has([value="stuck"]:checked) { --stuck: block; }
+.masthead:has([name="issue"]:checked:not([value="truck"])) { --is-roadside: inline; --is-towing: none; }
+.for-truck { display: var(--truck, none); }
+.for-battery { display: var(--battery, none); }
+.for-tire { display: var(--tire, none); }
+.for-key { display: var(--key, none); }
+.for-gas { display: var(--gas, none); }
+.for-stuck { display: var(--stuck, none); }
+@supports not selector(:has(input)) {
+    .masthead { --truck: block; }
+    .masthead:not([data-ready]) .help-options { display: none; }
+}
+.rescue {
+    --sky: #fffcf8;
+    --slope: 18px;
+    position: relative;
+    container: rescue / inline-size;
+    background: var(--sky);
+    isolation: isolate;
+    overflow: hidden;
+}
+.rescue-media { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.road-scene {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: min(83%, 50% + 475px);
+    height: auto;
+    aspect-ratio: 1902 / 827;
+    background: var(--daylight, none) center / cover;
+    mask-image: linear-gradient(to right, transparent 2%, #000 35%);
+}
+.road-scene picture, .road-scene img { display: block; width: 100%; height: 100%; }
+.scene-truck { aspect-ratio: 1961 / 802; }
+.rescue-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, var(--sky) 19%, #fffcf8c9 31%, transparent 49%);
+}
+.rescue-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    min-height: min(33.8vw, 20.4vw + 192px, 660px);
+    padding-block: 36px;
+}
+.rescue .availability { font-size: clamp(.8rem, 1vw, .95rem); letter-spacing: .065em; margin-bottom: 0; }
+.rescue h1 {
+    font: 400 clamp(4rem, 7.15vw, 6.72rem)/1.06 Anton, Impact, 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -.012em;
+    margin: .19em 0 .22em -.015em;
+}
+.rescue h1 em { display: inline-block; color: #de460c; font-style: normal; transform: skew(-8deg); }
+.rescue h1 .for-battery { font-size: .83em; line-height: 1.28; }
+.rescue h1 .for-key { font-size: .93em; line-height: 1.14; }
+.issue-answer { font-size: clamp(1.14rem, 1.6vw, 1.48rem); font-weight: 600; line-height: 1.38; letter-spacing: -.035em; }
+.issue-answer small { font-size: .69em; margin-left: 3px; font-weight: 400; color: var(--copy); letter-spacing: 0; white-space: nowrap; }
+.rescue .dial { text-align: left; margin-top: clamp(22px, 1.9vw, 32px); }
+.rescue-actions {
+    font-weight: 600;
+    display: flex;
+    align-items: stretch;
+    border-radius: 10px;
+    background: var(--action);
+    box-shadow: 0 8px 17px -6px #24110847;
+}
+.call-rescue, .estimate-rescue {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    padding: 16px 24px;
+    color: white;
+    letter-spacing: -.025em;
+    line-height: 1.25;
+    border-radius: inherit;
+    transition: background-color .17s;
+}
+.call-rescue { gap: 9px; min-height: 65px; flex: 1; font-size: 1.29rem; }
+.estimate-rescue {
+    display: var(--is-towing, flex);
+    background: var(--ink);
+    padding-left: calc(16px + var(--slope));
+    gap: 6px;
+    clip-path: polygon(var(--slope) 0, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 10px 10px 0;
+    margin-left: calc(var(--slope) * -1);
+}
+.estimate-rescue .icon { color: #ff8949; width: 1.05em; }
+.rescue-actions a:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.rescue .dial p { margin-top: 14px; font-size: 1.04rem; letter-spacing: -.015em; }
+.tow-time { display: var(--is-towing, inline); }
+.road-time { display: var(--is-roadside, none); }
+.help-options { border: none; min-width: 0; padding-block: clamp(26px, 2.8vw, 44px) clamp(36px, 3.6vw, 54px); padding-inline: 0; container: options / inline-size; }
+.option-list { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); }
+.option-list label {
+    --art-height: clamp(60px, 5.65vw, 84px);
+    position: relative;
+    padding: 5px 7% 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: clamp(.9375rem,1.17vw,1.09rem);
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color .17s;
+}
+.option-list label + label { border-left: 1px solid var(--hairline); }
+.service-label { position: relative; text-align: center; }
+.service-label::after {
+    position: absolute;
+    content: '';
+    bottom: -16px;
+    height: 4px;
+    width: 64%;
+    left: 18%;
+    background: var(--orange);
+    transform: skew(-18deg) scaleX(0);
+    transition: transform .24s;
+}
+.option-list input:checked ~ .service-label { color: #c63703; }
+.option-list input:checked ~ .service-label::after { transform: skew(-18deg); }
+.option-list label:has(input:focus-visible) { outline: 3px solid #126cb0; outline-offset: 2px; border-radius: 8px; }
+@media (hover:hover) {
+    .call-rescue:hover { background: #bd3407; }
+    .estimate-rescue:hover { background: #1c466c; }
+    .option-list label:hover { color: #be3a0b; }
+}
+.service-help { background: var(--mist); position: relative; }
+.journey-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: center; padding-block: 46px; }
+.journey-map { position: absolute; inset: 0 auto 0 0; width: 62%; }
+.service-help .spokane-map { height: 100%; }
+.service-help .spokane-map button { top: auto; bottom: 22px; left: 22px; right: auto; }
+.service-help .spokane-map small { left: 0; right: auto; }
+.service-help .quote-panel, .roadside-details { position: relative; grid-column: 2; }
+.service-help .quote-panel { display: var(--is-towing, block); }
+.service-help .quote-panel form { display: block; }
+.service-help .quote-header { display: flex; gap: 15px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.service-help .quote-header p { margin: 0; }
+.service-help .quote-step { grid-template-columns: minmax(0,1fr); }
+.roadside-details { display: var(--is-roadside, none); padding: clamp(22px,3vw,46px); background: white; border-radius: 18px; box-shadow: var(--shadow); }
+.roadside-details p { margin-block: 15px; }
+.roadside-details h2 { font-size: clamp(1.8rem, 2.7vw, 2.6rem); }
+@media (min-width: 920px) and (max-width: 1280px) {
+    .rescue-inner { padding-block: 18px; min-height: 33vw; }
+    .road-scene { width: 81%; }
+    .call-rescue { min-height: 59px; font-size: 1.04rem; padding: 13px 16px; }
+    .estimate-rescue { font-size: .93rem; padding-inline: 28px 16px; }
+    .rescue-media::after { background: linear-gradient(108deg, var(--sky) 20%, #fffcf8d9 34%, transparent 51%); }
+    .service-help .quote-header p { display: none; }
+}
+@media (max-width: 919px) {
+    /* Give the photo its own row. Larger text and a wrapping call button
+       can then grow in either direction without obscuring the truck. */
+    .rescue {
+        --sky: #fff;
+        --road: 52vw;
+        --slope: 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+        padding-top: 26px;
+    }
+    .rescue-inner { display: contents; }
+    .rescue-copy, .rescue .dial { width: min(calc(100% - var(--gutter) * 2), 520px); }
+    .rescue-copy { grid-row: 1; }
+    .rescue h1 { font-size: min(17.45vw,5.85rem); margin: .18em 0 .2em; }
+    .rescue .availability { font-size: clamp(.7rem, 3.12vw, .91rem); gap: 9px; letter-spacing: .05em; }
+    .rescue .availability > span { height: 9px; width: 9px; margin-left: 0; }
+    .issue-answer { font-size: clamp(1.01rem, 4.7vw, 1.36rem); }
+    .rescue-media {
+        grid-row: 2;
+        position: relative;
+        overflow: visible;
+        width: 100%;
+        height: calc(var(--road) + 10px);
+    }
+    .rescue-media::after { display: none; }
+    .road-scene {
+        width: 100%;
+        height: calc(var(--road) + 32px);
+        background-image: var(--daylight-small, none);
+        background-position: 80% 50%;
+        inset: auto 0 0;
+        transform: none;
+        mask-image: linear-gradient(to top,#000 68%,transparent 91%);
+    }
+    .road-scene img { object-fit: cover; object-position: 80% 50%; }
+    .scene-truck {
+        height: auto;
+        aspect-ratio: 1;
+        mask-image: linear-gradient(to top,#000 64%,transparent 100%);
+    }
+    .rescue .dial { grid-row: 3; text-align: center; margin-top: -26px; }
+    .rescue .dial p { margin-top: 14px; font-size: clamp(.86rem,3.85vw,1rem); }
+    .call-rescue { min-height: 58px; font-size: clamp(.935rem,4.23vw,1.23rem); gap: 7px; padding: 12px 10px; }
+    .estimate-rescue { padding: 12px clamp(10px,3.65vw,21px) 12px calc(9px + var(--slope)); font-size: clamp(.86rem,3.67vw,1.04rem); gap: 4px; }
+    .help-options { max-width: 570px; padding-block: 31px 34px; }
+    .option-list { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 20px; }
+    .option-list label { --art-height: clamp(44px, 13.65vw, 72px); padding: 5px 7% 7px; gap: 9px; font-size: clamp(.82rem, 3.65vw, 1rem); }
+    .option-list label:nth-child(4) { border: none; }
+    .service-label::after { bottom: -12px; height: 3px; }
+    .journey-inner { max-width: 530px; grid-template-columns: 1fr; padding-block: 150px 28px; }
+    .journey-map { width: 100%; height: 250px; }
+    .service-help .spokane-map button { left: auto; right: var(--gutter); bottom: auto; top: 12px; width: 44px; padding: 0; }
+    .service-help .spokane-map button span, .service-help .quote-header p { display: none; }
+    .service-help .spokane-map small { bottom: auto; top: 0; }
+    .service-help .spokane-map img { object-position: 50% 40%; }
+    .service-help .quote-panel, .roadside-details { grid-column: 1; padding: clamp(17px, 5vw, 28px); }
+    .service-help .quote-header { margin-bottom: 16px; }
+    .service-help .quote-step { gap: 10px; }
+    .service-help .quote-step .button, .service-help .quote-input { min-height: 52px; }
+}
+@media (max-width: 359px) {
+    .estimate-rescue .icon { display: none; }
+    .rescue { --slope: 12px; }
+    .rescue .availability { gap: 7px; }
+    .call-rescue { gap: 5px; padding-inline: 5px; }
+    .estimate-rescue { font-size: .8rem; }
+}
+@media (max-width: 759px) and (max-height: 680px) {
+    .rescue { padding-top: 15px; }
+    .rescue h1 { margin-block: .12em .14em; }
+    .help-options { padding-block: 19px 25px; }
+    .option-list { row-gap: 14px; }
+    .option-list label { --art-height: clamp(39px,11.6vw,52px); padding-block: 3px 6px; gap: 6px; }
+}
+
+/* Direct arrivals from local and roadside searches. */
+.service-rescue .road-scene { display: block; }
+.service-rescue .rescue-copy { width: min(36vw, 460px); }
+.service-rescue h1 { font-size: clamp(2.6rem, 4.6vw, 4.45rem); line-height: 1.07; margin-block: .25em; }
+.service-summary { font-size: clamp(1rem, 1.21vw, 1.18rem); line-height: 1.45; max-width: 40ch; letter-spacing: -.015em; text-wrap: pretty; }
+.service-rescue .rescue-media::after { background: linear-gradient(99deg, var(--sky) 25%, #fffcf8ec 38%, transparent 54%); }
+.service-rescue .rescue-inner { padding-block: 28px; }
+.service-rescue .dial { margin-top: 20px; }
+.service-rescue .dial button { margin-top: 8px; }
+.service-rescue .call-rescue:only-child { padding-inline: 30px; }
+.service-quote { margin-block: 32px; }
+.service-rescue + .local-crumb { border: none; }
+@media (min-width: 920px) {
+    .rescue-copy, .rescue .dial { max-width: min(39vw, 550px); }
+    .service-rescue .road-scene { height: 100%; container-type: size; overflow: hidden; }
+    .service-rescue .road-scene img { object-fit: cover; object-position: left; }
+    /* Keep the light on the roof when a long service title makes the photo
+       taller than its native 1961-by-802 frame. */
+    .service-rescue .lightbar {
+        left: max(54.7cqw, 133.75cqh);
+        width: max(10.7cqw, 26.16cqh);
+        top: calc(50% - max(11.66cqw, 28.5cqh));
+        height: max(.86cqw, 2.1cqh);
+    }
+}
+@media (min-width: 920px) and (max-width: 1199px) {
+    .service-rescue .rescue-inner { padding-block: 18px; }
+    .service-rescue .rescue-copy { width: 38vw; }
+    .service-rescue h1 { font-size: 4.25vw; }
+    .service-rescue .dial { margin-top: 15px; }
+}
+@media (max-width: 919px) {
+    .service-rescue { padding-top: 18px; }
+    .service-rescue .rescue-copy { width: min(calc(100% - var(--gutter) * 2), 520px); }
+    .service-rescue h1 { font-size: min(12vw, clamp(2.21rem, 10.4vw, 3.5rem)); margin: .25em auto .33em; max-width: 16ch; }
+    .service-rescue .dial { margin-top: -26px; }
+    .service-rescue .dial button { margin-top: 2px; font-size: .91rem; }
+    .service-summary { margin: auto; text-wrap: balance; }
+    .service-quote { margin-block: 24px; }
+    .service-rescue .scene-heavy img { object-position: 89% 50%; }
+}
+@media (max-width: 759px) {
+    .call-bar-ready .service-rescue .dial button { display: none; }
+}
+
+/* Stack the actions when a reader's text setting takes up the available width. */
+@container rescue (width < 19.95rem) or ((width >= 920px) and (width < 57.5rem)) {
+    .rescue-actions { flex-direction: column; }
+    .rescue .estimate-rescue { padding-inline: 10px; margin: 0; clip-path: none; border-radius: 0 0 10px 10px; }
+    .rescue .call-rescue { padding-inline: 8px; text-align: center; }
+    .rescue .availability > span { flex-shrink: 0; }
+}
+@container options (width < 16rem) {
+    .option-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .option-list label:nth-child(odd) { border-left: 0; }
+    .option-list label:nth-child(even) { border-left: 1px solid var(--hairline); }
+}
