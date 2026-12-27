@@ -75,10 +75,17 @@
 }
 /* Keep the closed chat launcher off the phone and quote controls. The widget
    manages its own position again when the conversation opens. */
+gbpn-website-chat:not(.open, .preview) {
+    /* The embed supplies inline brand colors. Reserve the warm accent for calls. */
+    --launcher: #102b47 !important;
+    --launcher-ink: #fff !important;
+}
 @supports selector(body:has(gbpn-website-chat)) {
     @media (max-width: 1023px) {
         body:has(gbpn-website-chat:not(.away, .preview)) .mobile-nav { margin-left: 52px; }
         gbpn-website-chat:not(.open, .preview) {
+            --launcher: #eff4f7 !important;
+            --launcher-ink: #102b47 !important;
             top: 8px;
             right: calc(var(--gutter) + 35px);
             bottom: auto;
